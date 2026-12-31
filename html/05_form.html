@@ -9,6 +9,111 @@
     <form action="http://naver.com" method="get">
         text : <input type="text"><br>
         text(type의 기본값) : <input><br> <!-- type의 기본값은 text, 하다가 텍스트창이 나왔다? 그럼 오타난거임 -->
+        text(value) : <input type="text" value="초기값"><br> <!-- 입력 필드의 초기값을 설정 -->
+        text(placeholder) : <input type="text" placeholder="플레이스 홀더"><br> <!-- 입력 필드에 회색 텍스트를 표시 -->
+        text(readonly) : <input type="text" value="읽기 전용 " readonly><br> <!-- 읽기 전용으로 설정 -->
+        text(disabled) : <input type="text" value="비활성화" disabled><br> <!-- 입력 필드를 비활성화, 서버로 전송되지 않음 -->
+        <br>
+        password : <input type="password"><br> <!-- 입력한 값이 가려져서 나온다 -->
+        password(value) : <input type="password" value="value">
+        <br>
+        number : <input type="number"><br> <!-- e는 입력 가능, 1e3 = 10의 3승 -->
+        <hr>
+        checkbox : <!-- name과 value는 서버로 보내기위해 필수, 토글 -->
+        <input type="checkbox" name="추가" value="1" checked>샷 추가
+        <input type="checkbox" name="추가" value="2" checked>휘핑
+        <input type="checkbox" name="추가" value="3" disabled>시럽
+        <input type="checkbox" name="추가" value="4" disabled checked>펄
+        <br>
+        radio : <!-- 묶여있는 name 중 하나만 선택 가능, 반드시 선택 해야함, checked를 꼭 쓰자(사용자 편의) -->
+        <input type="radio" name="점심" checked>써브웨이
+        <input type="radio" name="점심">김밥나라
+        <br>
+        <input type="radio" name="중국집" checked>짜장면
+        <input type="radio" name="중국집" checked>짬뽕
+        <input type="radio" name="중국집">볶음밥
+        <br>
+        file : <input type="file">
+        <br>
+        button : <a href="http://naver.com" target="_blank"><input type="button" value="네이버 버튼"></a>
+        <br>
+        hidden : <input type="hidden" name="board_id" value="172"> <!-- 사용자에게는 굳이 안 보여주고 서버에 값을 보낼 때 사용 -->
+        <br>
+        date : <input type="date" value="1994-11-16"> <!-- value로 초기값을 줄 수 있다 -->
+        <br>
+        range : <input 
+                    type="range"
+                    min="0"
+                    max="100"
+                    step="30"
+                >
+        <br>
+        color : <input type="color">
+        <br>
+        reset : <input type="reset" value="되돌리기">
+        <br>
     </form>
+    <hr>
+    <!-- 
+        form 속성 
+            action : 전송할 서버의 주소
+            action의 기본 값 : 현재 나의 주소
+
+            mathod : 전송 방식 get, post
+            method의 기본 값 : get
+     -->
+    <form method="post"> <!-- get방식은 주소창에 뭔가 더 채워 줌, ?가 생긴다 --><!-- ?가 없다 -->
+        사용자명 : <input type="text" name="user"><br>
+        별명 : <input type="text" name="nick"><br>
+        <br>
+        <input type="submit" value="보내기">
+    </form>
+    <hr>
+    <form action="https://search.naver.com/search.naver" method="get" target="_blank"> <!-- 주소창에서 ? 앞에 부분을 action에 넣자 -->
+        검색 : <input type="text" name="query"> <!-- 주소창에서 검색 부분을 찾아서 넣자 -->
+        <input type="submit" value="검색">
+    </form>
+    <form action="https://www.google.com/search" method="get" target="_blank">
+        더 좋은 검색 : <input type="text" name="q">
+        <input type="submit" value="검색">
+    </form>
+    <hr>
+    label 첫 번째 사용법 : 
+    <label>
+        <input type="checkbox">클릭 범위 증가! <!-- 글씨까지 클릭할 수 있게 해준다 -->
+    </label>
+    <br>
+    label 두 번째 사용법 : <br>
+    <label for="perl">펄 추가</label><br> <!-- id를 찾아가 누르는 기능이 있다 -->
+    위에 글씨를 눌러도<br>밑에 체크박스가<br>눌려요@@<br>
+    <input type="checkbox" id="perl">
+    <br>
+    <fieldset>
+        <legend>개인 정보</legend> <!-- legend : 범주 -->
+        사용자명 : <input type="text" name="user"><br>
+        별명 : <input type="text" name="nick"><br>
+    </fieldset>
+
+    <form>
+        <textarea></textarea> <!-- 여러줄 입력 가능, 모서리 잡고 크기 조절 가능 -->
+        <textarea rows="10" cols="100">미리 <!-- rows 줄, cols 기둥 -->
+            보여줄 <br> <!-- 주석도 나온다!! -->
+            글씨
+        </textarea>
+        <br>
+        <select name="city">
+            <option value="천안">천안</option>
+            <option value="아산" selected>아산</option>
+            <option value="예산">예산</option>
+            <option value="예산" selected>서산</option>
+            <option value="예산">공주</option>
+        </select>
+        <!-- input, textarea, select을 "form 요소"라고 한다-->
+
+        <button type="button"></button> <!-- type을 반드시 입력하자, 기본값은 submit-->
+        <button type="button">글씨</button> <!-- img 태그 넣을 수 있지만 잘 안쓴다 -->
+    </form>
+
+    <br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
 </body>
 </html>
